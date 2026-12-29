@@ -1,0 +1,23 @@
+name: Feature request
+description: 提议规则引擎、写权判据或工具链的新能力
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 当前治理或脚本在哪些场景下不够用，说明使用背景
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案
+      description: 希望增加的判据、配置项或命令用法（请考虑 fail-closed 语义）
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已考虑的替代方案（可选）
+      description: 包括是否能在本仓之外通过 OWNERS 配置或部署流程解决

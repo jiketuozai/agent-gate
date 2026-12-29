@@ -1,0 +1,7 @@
+# 按文件类型关闭换行转换：入仓字节 == 检出字节（LF）。
+# 防 Windows core.autocrlf=true 把规则包/脚本/文档检出成 CRLF，破坏 rules/ 逐字节 sha256 对齐与测试稳定性。
+rules/** -text
+tools/*.py -text
+tools/*.sh -text
+*.md -text
+LICENSE -text

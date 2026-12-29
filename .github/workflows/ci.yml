@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Smoke test derived gate in staging layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAGE="$(mktemp -d)"
+          trap 'rm -rf "$STAGE"' EXIT
+          mkdir -p "$STAGE/20-projects/v2-portable/dist"
+          cp -r rules "$STAGE/20-projects/v2-portable/dist/generic-rules"
+          cp -r tools "$STAGE/20-projects/v2-portable/tools"
+          bash "$STAGE/20-projects/v2-portable/tools/smoke-generic.sh" "$STAGE"
+
+      - name: Run unit tests in staging layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAGE="$(mktemp -d)"
+          trap 'rm -rf "$STAGE"' EXIT
+          mkdir -p "$STAGE/20-projects/v2-portable/dist"
+          cp -r rules "$STAGE/20-projects/v2-portable/dist/generic-rules"
+          cp -r tools "$STAGE/20-projects/v2-portable/tools"
+          git init -q -b main "$STAGE"
+          cp "$STAGE/20-projects/v2-portable/dist/generic-rules/OWNERS" "$STAGE/OWNERS"
+          mkdir -p "$STAGE/ops/hooks"
+          cp -r "$STAGE/20-projects/v2-portable/dist/generic-rules/ops/hooks/policy" "$STAGE/ops/hooks/"
+          git -C "$STAGE" -c core.autocrlf=false add OWNERS ops
+          git -C "$STAGE" -c core.autocrlf=false -c user.name=ci -c user.email=ci@localhost commit -qm "seed: generic policy"
+          (cd "$STAGE/20-projects/v2-portable/tools" && python -m unittest test_check_v02.py)

@@ -1,0 +1,55 @@
+name: Bug report
+description: 报告可复现的钩子、派生包或脚本缺陷（安全漏洞请勿在此提交）
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢报告！请勿在公开 issue 中粘贴 token、内网地址或未脱敏日志。
+        如果你报告的是安全漏洞，请改用 Security Advisories 的私密报告入口。
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / tag
+      description: 例如 v0.1.0，或 main 的提交 SHA
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境（OS + bash + git + python 版本）
+      description: 请同时写明服务端部署环境（若是 pre-receive 钩子问题）与客户端执行环境
+      placeholder: Ubuntu 24.04 / bash 5.2.21 / git 2.43.0 / python 3.12.3
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 给出可逐步执行的最小复现命令（含 staging 组装或仓库布局）与触发输入
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 期望的推送放行/拒绝结果或命令输出
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 实际现象、退出码与脱敏后的报错输出
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充上下文（可选）
+      description: OWNERS / policy 片段（脱敏）或你认为相关的其他信息

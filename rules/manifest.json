@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "actors": 3,
+    "gate_patches": 18,
+    "identities": 6,
+    "projects_removed": 18
+  },
+  "generator": "tools/gen_rules.py",
+  "generator_version": "0.3",
+  "inputs": {
+    "OWNERS": "6548c175b3f3e08ea25de904b885868054560f6245fbcb809409bdb697570b43",
+    "ops/hooks/policy/actors.txt": "58b1d6c3f303294df882ac3fc18d5e401af1d854833ffe0539f0920955f515f1",
+    "ops/hooks/policy/append-only.txt": "669433e3755e34cea10100db9cd5bb136a3a9349ba00da0f6165b348275b1278",
+    "ops/hooks/policy/identities.txt": "21f69006e85b41b6a61e6cf6c99518deeadca1ec304fc95fc201c24978186319",
+    "ops/hooks/policy/limits.txt": "e0a0d48c4d2f14e1a6d3d27dd08f0bff21ce39199f4d3eb85df11640990809a5",
+    "ops/hooks/policy/projects.txt": "78c2113e8a119e25485bc919eb93aa8cb60939d44ea391e342712c5f002d4a43",
+    "ops/hooks/policy/secret-allowlist.txt": "857214c338133efb2c3e039b4368b7881ab4292c9756061a9e2c61ba5dc3082a",
+    "ops/hooks/pre-receive-gate.sh": "d9d38818b606f81c1e6a028a299dbb39740208c85e6566f7588799407bd42abb"
+  },
+  "note": "内容寻址派生物：不含时间/commit，重跑稳定；勿手改；outputs 不含 manifest 自身",
+  "outputs": {
+    "OWNERS": "4979b7d1f9c206919651d308bb210ed50e6294c3cf4ebf79a03dffe8bcfb6fef",
+    "README.md": "d01edeaf6d32fd01bf5178130ef2d6ff2e70fe64bb2beff6e2056650710c1327",
+    "ops/hooks/policy/actors.txt": "5dbcfec860b2196ae0694c2203ee9cae8f82f16dc3a0d48b89a30007b0cb8cb5",
+    "ops/hooks/policy/append-only.txt": "1b4d0743772d3e64fe09b4fb68c0e4923868d7b328fa488fbfc1f82bdeed2068",
+    "ops/hooks/policy/identities.txt": "4db40db04230529e5bfc19bb4254a26754afefcd621abcaa2331ad611c4b2864",
+    "ops/hooks/policy/limits.txt": "168bb8a694114c9427718048d55ce4e9f86d558eb9a8924ee3acbd2d84d4e212",
+    "ops/hooks/policy/projects.txt": "69aeb9ca81884f315d7c107d74b90e37a1f71cb5c9a1c8a4ed55780ebd375ffb",
+    "ops/hooks/policy/secret-allowlist.txt": "e3368bf125080303da3ce05e76540277f122c92e588f6d6072c11d2c5c687efd",
+    "ops/hooks/pre-receive-gate.sh": "eae2fb1360970a55f90d450cc3d16afed228eb4958a4ea1ede4c601a73561f7d"
+  }
+}
